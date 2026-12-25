@@ -77,6 +77,7 @@ public class Program
         builder.Services.AddScoped<IAutomationLog, AutomationLogService>();
         builder.Services.AddScoped<ILinkTesterRule, LinkTesterRuleService>();
         builder.Services.AddScoped<ILinkTestResult, LinkTestResultService>();
+        builder.Services.AddScoped<ITracking, TrackingService>();
         builder.Services.AddScoped<IShortUrl, ShortUrlService>();
         builder.Services.AddScoped<INetworkSetting, NetworkSettingService>();
         builder.Services.AddScoped<IBillingSubscription, BillingSubscriptionService>();

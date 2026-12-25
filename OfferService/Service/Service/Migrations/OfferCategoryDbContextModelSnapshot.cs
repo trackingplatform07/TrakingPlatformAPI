@@ -2013,6 +2013,42 @@ namespace Service.Migrations
                     b.ToTable("Offer");
                 });
 
+            modelBuilder.Entity("Interface.DTOs.OfferAffiliate", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("AffiliateId")
+                        .HasColumnType("bigint");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("ModifiedBy")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime?>("ModifiedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<long>("OfferId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("OfferId", "AffiliateId")
+                        .IsUnique();
+
+                    b.ToTable("OfferAffiliates", (string)null);
+                });
+
             modelBuilder.Entity("Interface.DTOs.OfferCategory", b =>
                 {
                     b.Property<int>("Id")
@@ -2733,6 +2769,232 @@ namespace Service.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("TopOfferMailerLogs");
+                });
+
+            modelBuilder.Entity("Interface.DTOs.TrackingClick", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<long?>("AdvertiserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("AffClickId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AffSub1")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AffSub10")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AffSub2")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AffSub3")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AffSub4")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AffSub5")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AffSub6")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AffSub7")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AffSub8")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AffSub9")
+                        .HasColumnType("text");
+
+                    b.Property<long?>("AffiliateId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("AoId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ClickId")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)");
+
+                    b.Property<string>("Country")
+                        .HasColumnType("text");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("CreativeId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("DeepLink")
+                        .HasColumnType("text");
+
+                    b.Property<string>("DeviceId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("GaidId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("IosId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Ip")
+                        .HasColumnType("text");
+
+                    b.Property<long?>("OfferId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("Os")
+                        .HasColumnType("text");
+
+                    b.Property<string>("OsVersion")
+                        .HasColumnType("text");
+
+                    b.Property<string>("RedirectUrl")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Referrer")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Source")
+                        .HasColumnType("text");
+
+                    b.Property<string>("SubAffId")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Uid")
+                        .HasColumnType("text");
+
+                    b.Property<string>("UserAgent")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClickId")
+                        .IsUnique();
+
+                    b.HasIndex("CreatedOn");
+
+                    b.HasIndex("OfferId", "AffiliateId");
+
+                    b.ToTable("TrackingClicks", (string)null);
+                });
+
+            modelBuilder.Entity("Interface.DTOs.TrackingConversion", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("AdvSub1")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AdvSub10")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AdvSub2")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AdvSub3")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AdvSub4")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AdvSub5")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AdvSub6")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AdvSub7")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AdvSub8")
+                        .HasColumnType("text");
+
+                    b.Property<string>("AdvSub9")
+                        .HasColumnType("text");
+
+                    b.Property<long?>("AdvertiserId")
+                        .HasColumnType("bigint");
+
+                    b.Property<long?>("AffiliateId")
+                        .HasColumnType("bigint");
+
+                    b.Property<string>("ClickId")
+                        .IsRequired()
+                        .HasMaxLength(40)
+                        .HasColumnType("character varying(40)");
+
+                    b.Property<DateTime>("CreatedOn")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Currency")
+                        .IsRequired()
+                        .HasMaxLength(3)
+                        .HasColumnType("character varying(3)");
+
+                    b.Property<string>("Event")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Ip")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Note")
+                        .HasColumnType("text");
+
+                    b.Property<long?>("OfferId")
+                        .HasColumnType("bigint");
+
+                    b.Property<decimal>("Payout")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)");
+
+                    b.Property<string>("PostbackScope")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("PostbackType")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<decimal>("Revenue")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)");
+
+                    b.Property<decimal?>("Sale")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("numeric(18,4)");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Uid")
+                        .HasColumnType("text");
+
+                    b.Property<string>("UserAgent")
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ClickId");
+
+                    b.HasIndex("CreatedOn");
+
+                    b.ToTable("TrackingConversions", (string)null);
                 });
 #pragma warning restore 612, 618
         }
